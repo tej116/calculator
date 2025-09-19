@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Css_js\calc.css">
+    <style>
+        body {
+    background-image: url("../images_js/OIP (12).jpg");    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+#blackbox
+{
+    background-color: rgb(50, 174, 215);
+    width:400px;
+    height:550px;
+    margin:10% auto  ;
+    border-radius:20px;
+    padding:30px;
+}
+#resultbox
+{
+    background-color: rgba(241, 245, 245, 0.853);
+    width:100%;
+    height:60px;
+    border-radius: 10px;
+    margin-bottom: 50px;
+      
+    display: flex;
+    justify-content: center;   
+    align-items: center;       
+    height: 100px;             
+    font-size: 24px;  
+}
+#blackbox button
+{
+    width:90px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    height:50px;
+    font-size: 18px;
+    margin-right: 7px;
+    
+}
+
+#result
+{
+    width:100%;
+    box-sizing : border-box; 
+    overflow:auto;
+}
+    </style>
+</head>
+<body>
+    <div id="blackbox">
+        <div id="resultbox">
+            <div id="result">
+
+            </div>
+        </div>
+
+
+        <button id="img" onclick="erase()" style="display: block; margin-left: 300px;">C</button>
+        <button id="one">1</button>
+        <button id="two" >2</button>
+        <button id="three" >3</button>
+        <button id="AC" onclick="reset()">AC</button>
+        <button id="four" >4</button>
+        <button id="five" >5</button>
+        <button id="six" >6</button>
+        <button id="plus" >+</button>
+        <button id="seven" >7</button>
+        <button id="eight" >8</button>
+        <button id="nine" >9</button>
+        <button id="minus" >-</button>
+        <button id="zero" >0</button>
+        <button id="multiply" >*</button>
+        <button id="divide" >/</button>
+        <button id="equal" onclick="answer()">=</button>
+</div>
+
+<script>
+
+    let x = document.getElementsByTagName("button");
+    let str= " ";
+    let ans =0;
+    let count = 0 ;
+    let resultDiv = document.getElementById("result");
+    for(let i=0;i<x.length;i++)
+    {
+        if(x[i].id !== "AC" && x[i].id !== "equal" && x[i].id !=="img")
+        {
+                x[i].addEventListener("click", function () 
+                {
+                    Expression(x[i].innerHTML);
+                }  );
+        }
+    }
+    function erase()
+    {
+        str = str.slice(0,-1);
+        resultDiv.innerHTML = str ;
+
+    }
+
+    function reset()
+    {
+        str="";
+        resultDiv.innerHTML = str ;
+
+    }
+    function answer()
+    {
+        ans = eval(str)
+        resultDiv.innerHTML = ans;
+        str=ans;
+        ans = 0;
+        temp =0;
+        count=0;
+        oper="";
+    }
+
+    function Expression(arg)
+    {
+        if(arg ==="+" || arg ==="-" || arg ==="*" || arg ==="/" )
+        {
+            arg = " "+arg +" ";
+        } 
+
+        str += arg;
+        resultDiv.innerHTML = str ;
+    }
+    
+    
+
+
+</script>
+</body>
+</html>
